@@ -966,8 +966,9 @@ void vPortExitCritical( void ) /* PRIVILEGED_FUNCTION */
     }
 }
 /*-----------------------------------------------------------*/
-
-void SysTick_Handler( void ) /* PRIVILEGED_FUNCTION */
+// todo find a nicer way to hijack this without modifying third-party code
+//void SysTick_Handler( void ) /* PRIVILEGED_FUNCTION */
+void freertos_SysTick_Handler ( void )
 {
     uint32_t ulPreviousMask;
 
